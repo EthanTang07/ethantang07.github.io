@@ -1,0 +1,4 @@
+.DS_Store
+.claude/
+# full-size photo originals (the site uses the web-sized copies)
+assets/**/originals/
