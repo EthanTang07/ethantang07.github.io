@@ -18,7 +18,7 @@ window.EXPERIENCE = [
   {
     title: "Engineering Solutions at Berkeley",
     tags: ["Sep 2026 – Now"],
-    kicker: "External Operations · Business & Ops",
+    kicker: "Head of Business and Operations",
     blurb: "Helped bring a piezoelectric liquid dispenser to working droplet ejection (0.5–5 mm droplets at 0.25 mm resolution), documented 20+ projects in an 18-page portfolio, and reached out to partners that became 3 clients.",
     cover: "assets/work/esb/cover.jpg",
     accent: "blue"

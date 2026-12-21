@@ -37,4 +37,20 @@
     apply(next);
     return next;
   };
+
+  // Motion: "motion" turns on scroll reveals (js/main.js). "intro" plays the
+  // homepage blueprint sweep once per visit. Both are skipped for readers
+  // who ask their device for reduced motion.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) {
+    root.classList.add("motion");
+    if (root.hasAttribute("data-intro")) {
+      var seen = null;
+      try { seen = sessionStorage.getItem("et-intro"); } catch (e) {}
+      if (!seen) {
+        root.classList.add("intro");
+        try { sessionStorage.setItem("et-intro", "1"); } catch (e) {}
+      }
+    }
+  }
 })();

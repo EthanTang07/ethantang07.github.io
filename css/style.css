@@ -129,11 +129,6 @@ a { color: inherit; }
   text-decoration-thickness: 1px;
 }
 
-/* Homepage: gently settle on a section when scrolling stops near its top.
-   "proximity" never forces a jump; delete these two rules to turn it off. */
-html.snap { scroll-snap-type: y proximity; }
-.snap main > section, .snap footer.contact { scroll-snap-align: start; }
-
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
@@ -204,12 +199,18 @@ html.snap { scroll-snap-type: y proximity; }
 .hero {
   position: relative;
   padding: clamp(48px, 9vw, 110px) 0 clamp(56px, 8vw, 96px);
-  background-image:
+  --hero-grid:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+}
+.hero::before { /* grid layer (the blueprint sweep animates this) */
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--hero-grid);
   background-size: 32px 32px;
   background-position: center top;
+  pointer-events: none;
 }
+.hero__scan { display: none; }
 .hero::after { /* fade the grid out at the bottom */
   content: ""; position: absolute; inset: auto 0 0 0; height: 160px;
   background: linear-gradient(transparent, var(--bg));
@@ -579,6 +580,159 @@ div.card { cursor: inherit; }
 .case__next a { color: var(--blue); text-decoration: none; }
 .case__next a:hover { color: var(--purple); }
 
+/* ---------- Coursework (bill-of-materials table) ---------- */
+.coursework {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: clamp(64px, 9vw, 112px) 0 clamp(64px, 9vw, 112px);
+}
+.bom {
+  --bom-cols: 44px 150px minmax(0, 1fr) minmax(0, 1.35fr) 112px;
+  border-top: 1px solid var(--ink);
+}
+.bom__header,
+.bom__row {
+  display: grid;
+  grid-template-columns: var(--bom-cols);
+  gap: 0 20px;
+  align-items: baseline;
+}
+.bom__header {
+  color: var(--blue);
+  font-size: 11px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bom__term {
+  margin: 0;
+  padding: 28px 0 10px;
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.bom__term-sep { color: var(--muted); }
+.bom__term-status { color: var(--muted); }
+.bom__rows { list-style: none; margin: 0; padding: 0; }
+.bom__row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .bom__row:hover { background: color-mix(in srgb, var(--blue) 5%, transparent); }
+}
+.bom__no { color: var(--muted); font-size: 11px; padding-left: 4px; }
+.bom__code { color: var(--blue); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+.bom__title { font-weight: 600; line-height: 1.4; }
+.bom__skills { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.bom__status {
+  justify-self: start;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.bom__status--completed {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+}
+.bom__status--upcoming { border-style: dashed; }
+.bom__caption { margin: 14px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+
+@media (max-width: 900px) {
+  /* title and skills share one column */
+  .bom { --bom-cols: 36px 130px minmax(0, 1fr) auto; }
+  .bom__header span:nth-child(4) { display: none; }
+  .bom__header span:nth-child(3)::after { content: " / Skills"; }
+  .bom__row { grid-template-areas: "no code title status" "no code skills status"; row-gap: 4px; }
+  .bom__no { grid-area: no; }
+  .bom__code { grid-area: code; }
+  .bom__title { grid-area: title; }
+  .bom__skills { grid-area: skills; }
+  .bom__status { grid-area: status; justify-self: end; }
+  .bom__header span:last-child { text-align: right; }
+}
+@media (max-width: 600px) {
+  /* stacked: number + code + status on top, then title, then skills */
+  .bom__header { display: none; }
+  .bom__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "no code status" "title title title" "skills skills skills";
+    gap: 6px 12px;
+    align-items: center;
+  }
+  .bom__no { padding-left: 0; }
+  .bom__code { white-space: normal; }
+  .bom__title { margin-top: 2px; }
+}
+
+/* ---------- Motion: blueprint sweep (homepage, once per visit) ---------- */
+/* theme.js adds html.intro; reduced-motion readers never get it. */
+.intro .hero { overflow: hidden; } /* keeps the scan line from adding sideways scroll */
+.intro .hero::before { animation: grid-sweep 1s var(--ease-out) both; }
+.intro .hero__scan {
+  display: block;
+  position: absolute; top: 0; bottom: 0; left: 0; z-index: 2;
+  width: 2px;
+  background: var(--blue);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--blue) 70%, transparent);
+  pointer-events: none;
+  animation: scan-line 1s var(--ease-out) both;
+}
+.intro .hero__meta,
+.intro .hero__name > span,
+.intro .dim__label,
+.intro .intro__text,
+.intro .headshot,
+.intro .nav { animation: rise-in 0.8s var(--ease-out) both; }
+.intro .nav { animation-name: drop-in; animation-delay: 0.15s; }
+.intro .hero__meta { animation-delay: 0.35s; }
+.intro .hero__name > span:first-child { animation-delay: 0.45s; }
+.intro .hero__name > span.outline { animation-delay: 0.58s; }
+.intro .dim__line { animation: dim-draw 0.8s var(--ease-out) 0.7s both; }
+.intro .dim__line--l { transform-origin: right center; }
+.intro .dim__line--r { transform-origin: left center; }
+.intro .dim__label { animation-delay: 0.75s; }
+.intro .intro__text { animation-delay: 0.85s; }
+.intro .headshot { animation-delay: 0.95s; }
+
+@keyframes grid-sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes scan-line {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dim-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Motion: scroll reveals ---------- */
+/* main.js tags blocks with data-reveal and adds .is-in as they scroll into view. */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.motion [data-reveal].is-in { opacity: 1; transform: none; }
+.motion .gallery__controls[data-reveal],
+.motion .bom__group[data-reveal] { transition-delay: 0.1s; }
+.motion .gallery__hint[data-reveal],
+.motion .bom__caption[data-reveal] { transition-delay: 0.18s; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1fr; }
@@ -588,7 +742,8 @@ div.card { cursor: inherit; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .nav__links a { letter-spacing: 0.1em; font-size: 11px; }
+  .nav__links { gap: 10px; }
+  .nav__links a { letter-spacing: 0.06em; font-size: 10.5px; padding: 10px 0; }
   .hero__name .outline { -webkit-text-stroke-width: 1.5px; }
   .dim { gap: 10px; }
   .dim__label { font-size: 10px; letter-spacing: 0.12em; }

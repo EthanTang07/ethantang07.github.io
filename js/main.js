@@ -131,4 +131,34 @@
 
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Scroll reveals ----------
+     Blocks fade up as they scroll into view. Hidden only while <html> has the
+     "motion" class (set in theme.js, off for reduced-motion readers). Runs after
+     every script so the gallery cards and coursework rows already exist. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("motion")) return;
+    var targets = document.querySelectorAll([
+      ".section-head", ".gallery__stage", ".gallery__controls", ".gallery__hint",
+      ".bom__header", ".bom__group", ".bom__caption",
+      ".contact__grid",
+      ".case__head", ".case__specs", ".prose > *", ".fig", ".fig-row", ".spec-table", ".case__next"
+    ].join(","));
+    if (!("IntersectionObserver" in window)) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+
+    targets.forEach(function (el) {
+      if (el.closest(".fig-row") && el.classList.contains("fig")) return; // the row reveals as one
+      el.setAttribute("data-reveal", "");
+      io.observe(el);
+    });
+  });
 })();
