@@ -668,10 +668,10 @@ div.card { cursor: inherit; }
 }
 
 /* ---------- Motion: blueprint sweep (homepage, once per visit) ---------- */
-/* theme.js adds html.intro; reduced-motion readers never get it. */
-.intro .hero { overflow: hidden; } /* keeps the scan line from adding sideways scroll */
-.intro .hero::before { animation: grid-sweep 1s var(--ease-out) both; }
-.intro .hero__scan {
+/* theme.js adds html.intro-play; reduced-motion readers never get it. */
+html.intro-play .hero { overflow: hidden; } /* keeps the scan line from adding sideways scroll */
+html.intro-play .hero::before { animation: grid-sweep 1s var(--ease-out) both; }
+html.intro-play .hero__scan {
   display: block;
   position: absolute; top: 0; bottom: 0; left: 0; z-index: 2;
   width: 2px;
@@ -680,22 +680,22 @@ div.card { cursor: inherit; }
   pointer-events: none;
   animation: scan-line 1s var(--ease-out) both;
 }
-.intro .hero__meta,
-.intro .hero__name > span,
-.intro .dim__label,
-.intro .intro__text,
-.intro .headshot,
-.intro .nav { animation: rise-in 0.8s var(--ease-out) both; }
-.intro .nav { animation-name: drop-in; animation-delay: 0.15s; }
-.intro .hero__meta { animation-delay: 0.35s; }
-.intro .hero__name > span:first-child { animation-delay: 0.45s; }
-.intro .hero__name > span.outline { animation-delay: 0.58s; }
-.intro .dim__line { animation: dim-draw 0.8s var(--ease-out) 0.7s both; }
-.intro .dim__line--l { transform-origin: right center; }
-.intro .dim__line--r { transform-origin: left center; }
-.intro .dim__label { animation-delay: 0.75s; }
-.intro .intro__text { animation-delay: 0.85s; }
-.intro .headshot { animation-delay: 0.95s; }
+html.intro-play .hero__meta,
+html.intro-play .hero__name > span,
+html.intro-play .dim__label,
+html.intro-play .intro__text,
+html.intro-play .headshot,
+html.intro-play .nav { animation: rise-in 0.8s var(--ease-out) both; }
+html.intro-play .nav { animation-name: drop-in; animation-delay: 0.15s; }
+html.intro-play .hero__meta { animation-delay: 0.35s; }
+html.intro-play .hero__name > span:first-child { animation-delay: 0.45s; }
+html.intro-play .hero__name > span.outline { animation-delay: 0.58s; }
+html.intro-play .dim__line { animation: dim-draw 0.8s var(--ease-out) 0.7s both; }
+html.intro-play .dim__line--l { transform-origin: right center; }
+html.intro-play .dim__line--r { transform-origin: left center; }
+html.intro-play .dim__label { animation-delay: 0.75s; }
+html.intro-play .intro__text { animation-delay: 0.85s; }
+html.intro-play .headshot { animation-delay: 0.95s; }
 
 @keyframes grid-sweep {
   from { clip-path: inset(0 100% 0 0); }

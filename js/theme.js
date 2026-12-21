@@ -38,7 +38,7 @@
     return next;
   };
 
-  // Motion: "motion" turns on scroll reveals (js/main.js). "intro" plays the
+  // Motion: "motion" turns on scroll reveals (js/main.js). "intro-play" plays the
   // homepage blueprint sweep once per visit. Both are skipped for readers
   // who ask their device for reduced motion.
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +48,7 @@
       var seen = null;
       try { seen = sessionStorage.getItem("et-intro"); } catch (e) {}
       if (!seen) {
-        root.classList.add("intro");
+        root.classList.add("intro-play");
         try { sessionStorage.setItem("et-intro", "1"); } catch (e) {}
       }
     }
