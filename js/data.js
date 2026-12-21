@@ -2,12 +2,14 @@
    Gallery content. Edit this file to change the cards.
 
    title   name under the card
-   tags    small pills next to the title
+   tags    projects: [category, date made], e.g. ["Personal", "Dec 2026"]
+           (category: Personal, Class, Club, Competition...)
+           experience: [dates]
    kicker  small line above the blurb (shows on hover)
    blurb   intro text revealed when the photo fades on hover
            (drafts pulled from your resume; rewrite in your own words)
    href    detail page. Leave it out and the card isn't clickable
-           (projects without one show a "Soon" tag)
+           (its hover text says "Write-up coming soon")
    cover   photo path. Until the file exists a placeholder shows.
    accent  blue | green | purple
    ========================================================= */
@@ -51,7 +53,7 @@ window.EXPERIENCE = [
 window.PROJECTS = [
   {
     title: "Poker Chip Rake",
-    tags: ["Personal", "Onshape"],
+    tags: ["Personal", "Dec 2026"],
     kicker: "Personal · Snap-fit · 3D printed",
     blurb: "A two-piece chip rake that snaps together with no screws or glue. Three CAD drafts in Onshape, printed in PLA in about 2.5 hours for ~$0.24 of filament, and it fits in our poker case.",
     href: "projects/poker-rake.html",
@@ -60,7 +62,7 @@ window.PROJECTS = [
   },
   {
     title: "Snowblower Concept",
-    tags: ["CADathon · 2nd", "Onshape"],
+    tags: ["Competition", "Nov 2026"],
     kicker: "Autodesk CADathon · Nov 2026",
     blurb: "Placed 2nd. Modelled the chassis and worked on the impeller in Onshape, with a bill of materials of off-the-shelf parts that kept the machine under a $1,000 budget.",
     cover: "assets/projects/snowblower/cover.jpg",
@@ -68,7 +70,7 @@ window.PROJECTS = [
   },
   {
     title: "Piezoelectric Liquid Dispenser",
-    tags: ["ESB", "Prototyping"],
+    tags: ["Club", "Fall 2026"],
     kicker: "Engineering Solutions at Berkeley",
     blurb: "Got the prototype to eject by isolating a faulty piezo, swapping oscilloscopes and tuning the drive frequency. It now makes precise droplets from 0.5 to 5 mm.",
     cover: "assets/projects/piezo-dispenser/cover.jpg",
@@ -76,7 +78,7 @@ window.PROJECTS = [
   },
   {
     title: "Automatic Card Shuffler",
-    tags: ["Personal", "CAD"],
+    tags: ["Personal", "In progress"],
     kicker: "Personal · In progress",
     blurb: "A companion to the chip rake: an automatic card shuffler, CAD-only so far. [Placeholder: what it does and how the mechanism works.]",
     cover: "assets/projects/card-shuffler/cover.jpg",
@@ -84,7 +86,7 @@ window.PROJECTS = [
   },
   {
     title: "Custom Easel Chalkboards",
-    tags: ["Eagle Scout", "Woodworking"],
+    tags: ["Eagle Scout", "Aug 2025"],
     kicker: "Eagle Scout project · Aug 2025",
     blurb: "Designed 5 custom easel chalkboards, raised $700, and led 25 volunteers over 150 hours using dimensioned sketches, prototypes and jigs.",
     cover: "assets/projects/easel-chalkboards/cover.jpg",

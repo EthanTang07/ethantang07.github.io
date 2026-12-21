@@ -61,7 +61,7 @@
     title.textContent = p.title;
     var tags = document.createElement("span");
     tags.className = "card__tags";
-    var tagList = (isProject && !p.href) ? ["Soon"].concat(p.tags || []) : (p.tags || []);
+    var tagList = p.tags || [];
     tagList.forEach(function (t) {
       var s = document.createElement("span");
       s.className = "tag" + (t === "Soon" ? " tag--soon" : "");
@@ -87,9 +87,8 @@
     var hint = section.querySelector(".gallery__hint");
     if (touchOnly && hint) hint.textContent = "Tap a card for the story · swipe to browse";
 
-    // Loop only when there are enough cards that a wrap-around happens off screen;
-    // short lists run end to end instead of showing the same card twice.
-    var loop = data.length >= 5;
+    // Loop so there are always cards on both sides of the centre one.
+    var loop = data.length >= 3;
     var items = data.slice();
     if (loop) while (items.length < 10) items = items.concat(data);
 

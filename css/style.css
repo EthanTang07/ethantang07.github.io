@@ -129,6 +129,11 @@ a { color: inherit; }
   text-decoration-thickness: 1px;
 }
 
+/* Homepage: gently settle on a section when scrolling stops near its top.
+   "proximity" never forces a jump; delete these two rules to turn it off. */
+html.snap { scroll-snap-type: y proximity; }
+.snap main > section, .snap footer.contact { scroll-snap-align: start; }
+
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
@@ -375,7 +380,7 @@ a { color: inherit; }
 .gallery__btn svg { width: 18px; height: 18px; }
 .gallery__btn[data-playing="true"] .icon-play,
 .gallery__btn[data-playing="false"] .icon-pause { display: none; }
-.gallery__hint { color: var(--muted); text-align: center; margin: 18px 0 0; }
+.gallery__hint { color: var(--muted); text-align: center; margin: 18px auto 0; }
 
 /* Cards */
 .card {
@@ -592,7 +597,6 @@ div.card { cursor: inherit; }
   .card__info p { -webkit-line-clamp: 8; font-size: 14px; }
   .gallery__controls { margin-top: 20px; }
   .fig-row { grid-template-columns: 1fr; }
-  .card__tags .tag:nth-child(n+2) { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */
