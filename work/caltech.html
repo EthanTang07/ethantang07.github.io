@@ -45,12 +45,12 @@
       </dl>
 
       <div class="prose">
-        <p>When galaxy clusters collide, the gas between their galaxies slams together and heats up into shock waves. Our mentors had simulation data of one of these mergers. Shawn Cheng, Michaela Lau and I turned it into 3D movies. I wrote about a third of the code, and the idea behind the final movie was mine: filter the gas by temperature to show only the shocks.</p>
+        <p>When galaxy clusters collide, the gas between their galaxies slams together and heats up into shock waves. Our mentors had simulation data of one of these mergers, the cluster MACS J0018.5+1626. Shawn Cheng, Michaela Lau and I turned it into 3D movies. I wrote about a third of the code, and the idea behind the final movie was mine: filter the gas by temperature to show only the shocks. <a href="https://github.com/EthanTang07/Galaxy-cluster-mergers-2025" target="_blank" rel="noopener">Our code is on GitHub</a>.</p>
       </div>
 
       <figure class="fig fig--narrow">
         <video src="../assets/work/caltech/shock-velocity.mp4" poster="../assets/work/caltech/shock-velocity-poster.jpg" width="836" height="836" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Animated 3D render of two shock fronts expanding away from a galaxy cluster collision, one blue and one gold"></video>
-        <figcaption>The final movie: gas hotter than 10 keV, colored by its speed along our line of sight. Blue and gold gas are moving in opposite directions.</figcaption>
+        <figcaption>The final movie: gas hotter than 10 keV, colored by its speed along our line of sight. Blue gas is moving toward us and gold gas is moving away.</figcaption>
       </figure>
 
       <div class="prose">
@@ -142,6 +142,7 @@
       <div class="prose">
         <h2>Result</h2>
         <p>For the final movie we colored the gas by direction as well as speed, which separates the two shock fronts as they move apart. I helped present our progress to about 10 researchers each week, and the final results to an audience of 30 to 40.</p>
+        <p>Our <a href="https://github.com/EthanTang07/Galaxy-cluster-mergers-2025" target="_blank" rel="noopener">final script</a> keeps its settings in one list, so someone else can change the temperature cutoff, camera angle or colors, and choose a single image or a set of movie frames.</p>
         <p>The group plans to use our movies in its own work. Our failed attempt was useful too: our test script <a href="https://github.com/yt-project/yt/issues/2804" target="_blank" rel="noopener">was passed to yt's developers</a>, who opened <a href="https://github.com/yt-project/yt/issues/5257" target="_blank" rel="noopener">an issue to fix multivariate transfer functions</a>.</p>
       </div>
 
@@ -164,11 +165,11 @@
         </table>
 
         <h2>What I Learned</h2>
-        <p>I learned Python and MATLAB over the summer. I also learned to check that a result is right before showing it, and to change the approach when I can't.</p>
+        <p>I learned Python and Matplotlib over the summer. I also learned to check that a result is right before showing it, and to change the approach when I can't.</p>
 
         <h2>Next Steps</h2>
         <ul>
-          <li>Let the user pick the fields, colors, and movie or single frame without editing code.</li>
+          <li>Let the user pick which fields to render, not just the shocks.</li>
           <li>Go back to the two-field render once yt supports it.</li>
         </ul>
       </div>
