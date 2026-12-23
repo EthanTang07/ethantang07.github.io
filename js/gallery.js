@@ -19,7 +19,9 @@
     el.style.setProperty("--accent", "var(--" + (p.accent || "blue") + ")");
     if (p.href) { el.href = p.href; el.setAttribute("draggable", "false"); }
     else { el.setAttribute("tabindex", "0"); el.setAttribute("role", "group"); el.setAttribute("aria-label", p.title); }
-    if (isCopy) { el.setAttribute("aria-hidden", "true"); el.setAttribute("tabindex", "-1"); el.inert = true; }
+    // Copies fill out the loop. Screen readers and Tab skip them, but the mouse must
+    // still work on them, so don't make them inert (that turns off hover and clicks).
+    if (isCopy) { el.setAttribute("aria-hidden", "true"); el.setAttribute("tabindex", "-1"); }
 
     var cover = document.createElement("div");
     cover.className = "card__cover";
