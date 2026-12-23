@@ -45,7 +45,7 @@ window.EXPERIENCE = [
     title: "Project KoreX",
     tags: ["2021 – 2026"],
     kicker: "Founder & Program Lead",
-    blurb: "Built an eight-week summer curriculum teaching ~100 K–8 students a year coding, Python and CAD, and coached a 2021 Zero Robotics championship team whose code ran aboard the ISS.",
+    blurb: "Built an eight-week summer curriculum teaching ~100 K–8 students a year coding, Python and CAD, and coached a team that won Zero Robotics in 2021. We competed again in 2022, when the finals ran aboard the ISS.",
     cover: "assets/work/korex/cover.jpg",
     credit: "Photo: NASA",
     accent: "blue"
