@@ -563,7 +563,9 @@ div.card { cursor: inherit; }
 .prose ul { padding-left: 20px; }
 .prose li::marker { color: var(--green); }
 .fig { margin: 40px auto; max-width: 960px; }
-.fig img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+.fig img, .fig video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
+.prose a { color: var(--blue); text-underline-offset: 3px; }
+.prose a:hover { color: var(--purple); }
 .fig figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; text-align: center; }
 .fig--narrow { max-width: 640px; }
 .fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 960px; margin: 40px auto; }
@@ -681,7 +683,7 @@ html.intro-play .hero__scan {
   animation: scan-line 1s var(--ease-out) both;
 }
 html.intro-play .hero__meta,
-html.intro-play .hero__name > span,
+html.intro-play .hero__name > span:first-child,
 html.intro-play .dim__label,
 html.intro-play .intro__text,
 html.intro-play .headshot,
@@ -689,7 +691,13 @@ html.intro-play .nav { animation: rise-in 0.8s var(--ease-out) both; }
 html.intro-play .nav { animation-name: drop-in; animation-delay: 0.15s; }
 html.intro-play .hero__meta { animation-delay: 0.35s; }
 html.intro-play .hero__name > span:first-child { animation-delay: 0.45s; }
-html.intro-play .hero__name > span.outline { animation-delay: 0.58s; }
+/* main.js traces TANG with an SVG pen line; the real text waits underneath */
+.hero__name .outline { position: relative; }
+.hero__name .outline.is-tracing { -webkit-text-stroke-color: transparent; }
+.hero__trace {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  fill: none; stroke: var(--ink); stroke-linejoin: miter; pointer-events: none;
+}
 html.intro-play .dim__line { animation: dim-draw 0.8s var(--ease-out) 0.7s both; }
 html.intro-play .dim__line--l { transform-origin: right center; }
 html.intro-play .dim__line--r { transform-origin: left center; }

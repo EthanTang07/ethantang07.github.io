@@ -132,6 +132,79 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- "TANG" drawn like a pen stroke (homepage intro) ----------
+     The letter outlines below come from the headline font (Big Shoulders
+     Display 900). They trace over the real text, then the real text takes
+     over. If anything is missing, the text just shows normally. */
+  var GLYPHS = {
+    T: ["M269 0V1336H12V1600H826V1336H569V0Z"],
+    A: ["M20 0 242 1600H714L936 0H628L594 334H362L328 0Z", "M390 598H566L530 952L506 1336H450L426 952Z"],
+    N: ["M80 0V1600H514L634 1090L744 264H796L740 914L716 1600H1006V0H550L430 524L348 1338H292L344 614L370 0Z"],
+    G: ["M498 -20Q347 -20 256 20Q165 61 123 150Q81 238 76 382Q73 466 72 574Q70 681 70 795Q70 909 72 1015Q73 1121 76 1202Q82 1354 126 1446Q169 1538 260 1579Q350 1620 498 1620Q708 1620 804 1528Q901 1435 914 1220Q917 1174 917 1110Q917 1047 914 1000H614Q617 1056 617 1138Q617 1221 614 1276Q611 1324 581 1350Q551 1376 498 1376Q440 1376 410 1350Q379 1324 376 1276Q370 1171 367 1050Q364 928 364 801Q364 674 367 552Q370 431 376 326Q379 277 410 250Q440 224 498 224Q555 224 590 250Q624 277 628 326Q630 349 630 386Q631 424 630 462Q630 499 628 522H518V782H920Q925 691 924 582Q923 474 918 382Q908 166 810 73Q713 -20 498 -20Z"]
+  };
+  var UNITS = 2000, ASCENT = 1968;
+
+  function drawName(el) {
+    var text = el.firstChild, word = text.textContent;
+    var style = getComputedStyle(el);
+    var scale = parseFloat(style.fontSize) / UNITS;
+    var pen = parseFloat(style.webkitTextStrokeWidth) / scale;
+    var home = el.getBoundingClientRect();
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "hero__trace");
+    svg.setAttribute("aria-hidden", "true");
+    var done = [];
+    for (var i = 0; i < word.length; i++) {
+      var range = document.createRange();
+      range.setStart(text, i); range.setEnd(text, i + 1);
+      var box = range.getBoundingClientRect();
+      var x = box.left - home.left, y = box.top - home.top + ASCENT * scale;
+      GLYPHS[word[i].toUpperCase()].forEach(function (d) {
+        var path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + scale + " " + -scale + ")");
+        path.setAttribute("stroke-width", pen);
+        svg.appendChild(path);
+        var len = Math.ceil(path.getTotalLength ? path.getTotalLength() : 9000) + 2;
+        path.style.strokeDasharray = len + " " + len;
+        done.push(path.animate(
+          [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+          { duration: 1300, delay: 450 + i * 170, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" }
+        ).finished);
+      });
+    }
+    el.appendChild(svg);
+    return Promise.all(done).then(function () { return svg; });
+  }
+
+  var outline = document.querySelector(".intro-play .hero__name .outline");
+  if (outline && outline.animate && document.fonts) {
+    outline.classList.add("is-tracing");
+    var finish = function (svg) {
+      outline.classList.remove("is-tracing");
+      if (svg && svg.remove) svg.remove();
+    };
+    // Wait for the headline font so the outlines line up, but not for long.
+    Promise.race([
+      document.fonts.load('900 100px "Big Shoulders Display"', "TANG"),
+      new Promise(function (ok) { setTimeout(function () { ok([]); }, 1500); })
+    ]).then(function (faces) { return faces.length ? drawName(outline) : null; }).then(finish, finish);
+  }
+
+  /* ---------- Movies: play only while on screen ----------
+     Readers who ask for reduced motion get the still frame and a play button. */
+  var movies = document.querySelectorAll("video[data-autoplay]");
+  if (movies.length && "IntersectionObserver" in window && document.documentElement.classList.contains("motion")) {
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    movies.forEach(function (v) { watcher.observe(v); });
+  }
+
   /* ---------- Scroll reveals ----------
      Blocks fade up as they scroll into view. Hidden only while <html> has the
      "motion" class (set in theme.js, off for reduced-motion readers). Runs after

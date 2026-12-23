@@ -35,7 +35,7 @@ window.EXPERIENCE = [
     title: "Caltech",
     tags: ["Summer 2025"],
     kicker: "Research Intern",
-    blurb: "Turned galaxy-cluster merger simulations into animated 3D visualizations of velocity, density and temperature with Python and yt, and worked around a yt multi-field rendering bug.",
+    blurb: "Turned galaxy-cluster merger simulations into 3D movies with Python and yt. When yt couldn't render two fields at once, we found another way to show the shock waves.",
     href: "work/caltech.html",
     cover: "assets/work/caltech/cover.jpg",
     accent: "purple"
@@ -67,14 +67,6 @@ window.PROJECTS = [
     blurb: "Placed 2nd. Modelled the chassis and worked on the impeller in Onshape, with a bill of materials of off-the-shelf parts that kept the machine under a $1,000 budget.",
     cover: "assets/projects/snowblower/cover.jpg",
     accent: "green"
-  },
-  {
-    title: "Piezoelectric Liquid Dispenser",
-    tags: ["Club", "Fall 2026"],
-    kicker: "Engineering Solutions at Berkeley",
-    blurb: "Got the prototype to eject by isolating a faulty piezo, swapping oscilloscopes and tuning the drive frequency. It now makes precise droplets from 0.5 to 5 mm.",
-    cover: "assets/projects/piezo-dispenser/cover.jpg",
-    accent: "purple"
   },
   {
     title: "Automatic Card Shuffler",
