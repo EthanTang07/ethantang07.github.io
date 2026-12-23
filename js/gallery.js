@@ -53,6 +53,12 @@
 
     cover.appendChild(info);
     cover.appendChild(img);
+    if (p.credit) {
+      var credit = document.createElement("span");
+      credit.className = "card__credit mono";
+      credit.textContent = p.credit;
+      cover.appendChild(credit);
+    }
 
     var meta = document.createElement("div");
     meta.className = "card__meta";

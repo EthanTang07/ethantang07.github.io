@@ -11,6 +11,7 @@
    href    detail page. Leave it out and the card isn't clickable
            (its hover text says "Write-up coming soon")
    cover   photo path. Until the file exists a placeholder shows.
+   credit  optional photo credit, shown on the card
    accent  blue | green | purple
    ========================================================= */
 
@@ -46,6 +47,7 @@ window.EXPERIENCE = [
     kicker: "Founder & Program Lead",
     blurb: "Built an eight-week summer curriculum teaching ~100 K–8 students a year coding, Python and CAD, and coached a 2021 Zero Robotics championship team whose code ran aboard the ISS.",
     cover: "assets/work/korex/cover.jpg",
+    credit: "Photo: NASA",
     accent: "blue"
   }
 ];
@@ -80,7 +82,8 @@ window.PROJECTS = [
     title: "Custom Easel Chalkboards",
     tags: ["Eagle Scout", "Aug 2025"],
     kicker: "Eagle Scout project · Aug 2025",
-    blurb: "Designed 5 custom easel chalkboards, raised $700, and led 25 volunteers over 150 hours using dimensioned sketches, prototypes and jigs.",
+    blurb: "Designed five fold-out chalkboards to replace flyers that kept falling off my high school's walls, raised about $700, and led 21 volunteers through 156 hours of building.",
+    href: "projects/easel-chalkboards.html",
     cover: "assets/projects/easel-chalkboards/cover.jpg",
     accent: "green"
   }

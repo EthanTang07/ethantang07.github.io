@@ -437,6 +437,18 @@ div.card { cursor: inherit; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden;
 }
 .card__more { color: var(--accent); font-size: 11px; }
+.card__credit { /* small photo credit in the corner; fades with the photo */
+  position: absolute; top: 12px; right: 12px;
+  padding: 3px 8px; border-radius: 4px;
+  background: rgba(8, 8, 22, 0.72); color: #e8eaff; font-size: 10px;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out);
+}
+@media (hover: hover) {
+  .card:hover .card__credit { opacity: 0; }
+}
+.card:focus-visible .card__credit,
+.card.is-revealed .card__credit { opacity: 0; }
 .card__meta {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 12px;
   margin-top: 14px; padding: 0 4px;
