@@ -20,7 +20,8 @@ window.EXPERIENCE = [
     title: "Engineering Solutions at Berkeley",
     tags: ["Sep 2026 – Now"],
     kicker: "Head of Business and Operations",
-    blurb: "Helped bring a piezoelectric liquid dispenser to working droplet ejection (0.5–5 mm droplets at 0.25 mm resolution), documented 20+ projects in an 18-page portfolio, and reached out to partners that became 3 clients.",
+    blurb: "I check in with our 5 project teams each week and get them the materials and fabrication they need. I've also reached out to 500+ companies and made a portfolio that helped bring in 3 new clients.",
+    href: "work/esb.html",
     cover: "assets/work/esb/cover.jpg",
     accent: "blue"
   },
@@ -66,7 +67,8 @@ window.PROJECTS = [
     title: "Snowblower Concept",
     tags: ["Competition", "Nov 2026"],
     kicker: "Autodesk CADathon · Nov 2026",
-    blurb: "Placed 2nd. Modelled the chassis and worked on the impeller in Onshape, with a bill of materials of off-the-shelf parts that kept the machine under a $1,000 budget.",
+    blurb: "A robot that clears snow off a driveway by itself. We dropped our first idea, melting the snow, because it took too much energy. I modeled the chassis and worked on the impeller.",
+    href: "projects/snowblower.html",
     cover: "assets/projects/snowblower/cover.jpg",
     accent: "green"
   },
